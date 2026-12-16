@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光庭 · 提示词工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#143535;font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main,header{width:min(1440px,94%);margin:auto}header,.line,footer,.tabs{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:22px 0}h1{font:500 27px/1.35 "Songti SC",SimSun,serif;letter-spacing:3px;margin:0}h2{font-size:21px;margin:8px 0}h3{font-size:16px;margin:15px 0 3px}p{margin:8px 0}
+small,b,.tag{font:12px/1.65 Consolas,monospace;letter-spacing:1px;color:#516c65}button,input,textarea{font:inherit;color:inherit}
+button{padding:8px 15px;border:1px solid #afc1b6;background:transparent;border-radius:4px;cursor:pointer;font-size:14px}
+button:hover{background:#e3eadf}button.accent,button.active{background:#143c38;color:#fff;border-color:#143c38}
+button:focus-visible,textarea:focus,input:focus{outline:3px solid #dd984c;outline-offset:1px}
+.hero{background:#123835;position:relative;color:#fffbef;display:flex;justify-content:space-between;overflow:hidden;align-items:center;min-height:148px}
+.hero>div{padding:18px 28px;z-index:1;max-width:66%}.hero small{color:#efc484}.hero h2{font:500 clamp(24px,2.5vw,38px)/1.5 "Songti SC",SimSun,serif}
+.hero img{width:46%;height:100%;object-fit:cover;object-position:50% 51%;position:absolute;right:0;mask-image:linear-gradient(to right,transparent,black 38%)}
+.layout{display:grid;grid-template-columns:minmax(250px,.87fr) minmax(0,2fr);gap:28px;margin-top:20px}
+form{padding-right:22px;border-right:1px solid #cad6ce}label{display:block;font-weight:600;font-size:13px;margin-top:9px}
+input,textarea{font-weight:400;border:1px solid #cad6ce;background:#fffefa;border-radius:4px;padding:7px 9px;width:100%;font-size:14px;line-height:1.55;display:block;margin-top:3px}
+textarea{resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr 1.65fr;gap:8px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tabs button{display:flex;align-items:center;gap:12px;text-align:left;padding:11px 14px}
+b{color:#966026}.active b{color:#ffd497}.body{padding:22px 26px 26px;background:#fffefa;margin:14px 0;border-top:3px solid #d19852}
+#result{line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;color:#273f3a;margin-top:20px}
+#result section{font-size:16px;font-weight:700;line-height:1.6}#result section:first-child{font-size:21px}#msg{font-size:13px;color:#795224}
+footer{padding:15px 0 28px;border-top:1px solid #cad6ce;margin-top:17px;color:#4c6762;font-size:13px}
+@media(max-width:820px){.layout{grid-template-columns:1fr;gap:15px}form{padding:0;border:none}header{padding:12px 0}.hero>div{max-width:78%;padding:14px}.tabs button{padding:8px 5px;gap:4px;font-size:13px}.body{padding:16px}.tabs{gap:4px}h1{font-size:23px}button{font-size:13px;padding:7px 10px}.hero img{opacity:.6}}
+@media(max-width:470px){.tabs button{justify-content:center}.tabs b{display:none}.hero>div{max-width:84%}.grid{grid-template-columns:1fr 1fr 1.7fr}}
+</style>
+<header><div><h1>光庭 · 提示词工作台</h1><small>RHINE LAB　 /　 PRODUCTION NOTES</small></div><div class="line"><button id="load">载入参数</button><input id="file" type="file" accept="application/json,.json" hidden style="display:none"><button id="save">保存参数</button><button id="all" class="accent">导出九阶段 Markdown</button></div></header>
+<main><div class="hero"><div><small>00 —— 08　 /　 本地编辑</small><h2 id="title"></h2><div id="metrics"></div></div><img src="../assets/hero_09.jpg" alt="主实验室玻璃门与悬阵"></div>
+<div class="layout">
+<form id="profile"><div class="line"><h2>项目参数</h2><small>9 FIELDS</small></div>
+<label>项目名<input name="project" required></label><div class="grid"><label>秒数<input name="duration" type="number" min="1" required></label><label>帧率<input name="fps" type="number" min="1" required></label><label>分辨率<input name="resolution" required pattern="[1-9][0-9]*\s*[xX×]\s*[1-9][0-9]*"></label></div>
+<label>参观路线<textarea name="route" rows="4" required></textarea></label><label>画面与运镜<textarea name="look" rows="4" required></textarea></label><label>配乐与空间声<textarea name="audio" rows="3" required></textarea></label>
+<label>工作目录<input name="workspace" required></label><label>限制与保留项<textarea name="constraints" rows="3" required></textarea></label></form>
+<div><nav aria-label="工作阶段" class="tabs" id="stages"></nav><article class="body"><div class="line"><small id="stage"></small><div class="line"><button id="one">导出本阶段</button><button class="accent" id="copy">复制提示词</button></div></div>
+<div id="msg" role="status" aria-live="polite"></div><div id="result"></div></article>
+<div class="line"><button id="last">← 上一阶段</button><small id="number"></small><button id="next">下一阶段 →</button></div></div></div>
+<footer><span>修改参数只更新提示词。关闭前请保存参数，页面不会联网或自动保存。</span><span>案例渲染脚本固定为 240 秒 · 120 fps</span></footer></main>
+<script>
+const [preset,docs]=[{"project": "光庭 · 莱茵实验室第一人称参观", "duration": 240, "fps": 120, "resolution": "3840 × 2160", "route": "特里蒙夜景 → 树庭 → 下沉前厅 → 休息区 → 办公室 → 会议厅 → 玻璃连廊 → 控制室 → 主实验室 → 环形通道 → 隔离室 → 生态实验室 → 电梯 → 上层环廊", "look": "参考《莱茵生命：访问》的明暗和构图，沿用暖白石材、金属与深绿玻璃。按访客视线观察，走近仪表停一拍，再沿黑球向上看到悬阵。边缘轻微桶形畸变", "audio": "使用与实际步点、门扇、升降同步的立体声环境轨。仅在本机有用户提供并已获授权的音乐时加入配乐，保持原速，隔离室留出安静段", "workspace": "当前项目目录", "constraints": "不出现人物、对白、可读文字、HUD、水印或黑边。仅用可用的授权参考，记录补全区域。原始素材、完整视频与旧工程留在本机，重建前保留手改版本"}, {"00-director.md": "# 00　导演委托 · {{project}}\n\n请担任建筑摄影导演、场景美术、Blender 制作师和剪辑师，在 {{workspace}} 内完成本次制作。先核验现有工程、脚本与素材，再直接推进可执行的工作。已有成果保留在原处，改版用新的版本标记。\n\n## 把这些要求落实到画面\n\n- 时间线总长 {{duration}} 秒，{{fps}} fps，画幅 {{resolution}}，淡入和淡出都计入。\n- 参观路线为 {{route}}。开头选择一个空间标志，结尾从另一高度或方向重新认出它。\n- 画面遵循 {{look}}。明确观众在远处靠什么认路，走近能发现哪一处细节，在哪儿停步或回望。\n- 声音遵循 {{audio}}。\n- 当前限制为 {{constraints}}。\n\n## 先交接，再推进\n\n1. 写一页制作单，列出本轮保留的要求、已被后续决定替代的要求、仍待验证的假设。按实际帧率计算总帧数，遇到非整数先说明取整引起的时间差。\n2. 列出本机能运行的软件、可用内存与磁盘、可编辑布景、已授权输入，以及每项未知信息影响哪一步。\n3. 依次完成参考核对、灰模、精修、摄影、声音、渲染、验收和归档。先让最难的连接段在预演里走通，测定成本，再做大批量渲染。\n4. 每次交接写明版本、相对路径、证据、未解决问题、下一条可执行操作。若本次只委托其中一项，完成该项后交回这份记录。\n\n完成标准是可重新打开的工程、可播放的影片和可复核的验收记录。被依赖项阻断时，先完成所有独立工作，留下具体阻塞点和恢复方法。未实测的结果标为待验证。", "01-evidence.md": "# 01　识别空间与整理依据 · {{project}}\n\n从 {{workspace}} 中已获授权的参考目录、制作单和既有工程开始，逐一核对 {{route}} 涉及的地点。遵守 {{constraints}}。将镜头风格参考和建筑结构依据分开，避免把其他设施的设备搬进目标房间。\n\n## 具体任务\n\n1. 为每个来源分配稳定编号，记录相对路径或资料名、用途、时间背景、图像尺寸和可用范围。用文件摘要查完全重复，再看构图查裁切、调色和同源片段。\n2. 从画面中找出至少三个不依赖文字的辨认特征。每个特征写清轮廓、参照物、朝向、遮挡关系及材质线索。跨视角检查时标出哪些部位始终看不见。\n3. 将每条判断归入“原画可见”“文字支持”“为拍摄推断”。同一行混有不同依据时拆行。只有一个视角时，用相对比例描述尺度，标明尺寸假设的来源。\n4. 为每一段连接标出已知入口、出口和盲区。原图缺少背面时先搭可替换的低成本结构，在说明里保留不确定性。\n\n## 交付与检查\n\n交付参考表和带方向箭头的草图。参考表至少含编号、地点、特征、证据类别、置信理由、影响的镜位、待验证项。检查每段路线能否回到至少一条依据或一个明确的拍摄假设。若两个来源互相冲突，保留两条记录，按地点和时间匹配度选择当前版本，并标出受影响的模型。", "02-blockout.md": "# 02　灰模与通行测试 · {{project}}\n\n在 {{workspace}} 中读取参考表、路线草图和可编辑工程。按 {{route}} 搭建米制灰模。保留 {{resolution}} 的画幅比例，先用低成本预演检验尺度、连通和视线，再决定细节投入。\n\n## 具体任务\n\n1. 以一个可量化的参照物统一比例，记录其假设尺寸。先放地坪、顶面、主要支撑和三处辨认特征。给每个房间单独的集合和局部原点。\n2. 用简化几何打通门洞、连廊和高差。分别标出门槛中心、门扇行程、入口方向、轿厢基准高度和停层位置。门扇、扶手、按钮要跟随所属构件运动。\n3. 逐段走一遍，检查眼点、相机近裁面边角、膝腰和脚下地坪。移动物体按对应时刻取位置。穿过门槛时记录左右余量、开门比例和地面高度变化。\n4. 对原画能确认的主视角、侧向关系、近处收边各交一张对照图。视角不同的图只评价可比较的结构，不能拿构图偏差冒充尺寸测量。\n\n## 交付与返修\n\n交付灰模工程、分区图和问题表。每个问题写明帧号、位置、相交对象及建议改法。缺地坪先查连接端点，门框挡路先查尺度和开合时刻，镜头擦墙先查路径曲率。修复后复跑相同区间并保存前后结果。注明哪些只做了抽样、哪些经过逐帧检查。", "03-art.md": "# 03　精模、灯光与材质 · {{project}}\n\n在 {{workspace}} 打开已通过通行检查的灰模，读取同一地点的参考图和相机。画面方向为 {{look}}。本轮约束为 {{constraints}}。锁定一组代表性机位和曝光基线，所有诊断都从相同帧、相同裁切开始。\n\n## 具体任务\n\n1. 对照建筑主轮廓、负空间和遮挡次序。先修大比例，再补近看能读到功能的固定件。沿连接处检查玻璃入槽深度、压条、转角、门轨、检修间隙和地面拼缝。\n2. 给主要材质分别定义基础色、粗糙度、金属性、边缘形状和透射关系。用移动机位检验反射是否随观察点变化。近景轮廓优先做实体结构，重复件可共享网格。\n3. 保留一张未加镜头效果的基线。检查天窗亮部、设备暗面和门后空间的局部层次。暗处读不清时，先判断是遮挡、补光不足还是调色压黑，逐项试改。\n4. 在调色后小幅加入经制作单允许的镜头效果。对照开关前后，确认门框仍可读、细线不出现双边、明亮背景不会吞掉玻璃接缝。\n\n## 交付与返修\n\n交付可编辑工程、代表机位对照图和修改表。每项写明参考依据、看得见的差距、改动对象、可能的副作用与复测结果。用 {{resolution}} 原尺寸局部检查细线和高光，再播放相邻连续帧排查闪烁。凡改变了通道净宽或伸入路线的装饰，都要重跑对应区间的净空检查。", "04-camera.md": "# 04　第一人称摄影 · {{project}}\n\n在 {{workspace}} 读取场景、运动部件、参考表和灰模检查结果。安排 {{duration}} 秒、{{fps}} fps 的连续参观。观众应该知道自己从哪里走来，接下来为何转头。\n\n路线　{{route}}\n\n摄影要求　{{look}}。\n\n## 具体任务\n\n1. 为每站写一个动作、一件观察对象和一个离开的理由。用距离和可用时间估算步速，先扣除等门、上下楼、停步和回望所需时间。超时优先调整重复路段。\n2. 用脚下地面加眼高定位相机，分别控制移动方向与视线。转弯前先让出口进入视野，观察近物时先减速，再转头或调焦。步态起伏随速度衰减，停步时保留自然稳定的视线。\n3. 自动门以门槛通过时刻反推开始开启、全开、开始关闭、完全关闭四个时刻。电梯内把眼点与轿厢运动同步，核对停层时外侧地坪与轿厢齐平。\n4. 若必须换景，在共用通道或关门后的轿厢内对齐两侧的位置、朝向、速度、材质和亮度。逐个登记真实换景帧，另列观众进入各房间的时间，两张表分别维护。\n\n## 交付与返修\n\n交付相机动画、每帧位置与方向、门机事件表、章节表和等时长低分辨率预演。原速查看每次换景前后各一秒。计算前后帧的位移、角速度、明暗变化并标出异常。优先修同步、视线突跳和穿模。重新导出动画后同步更新声音事件及受影响分段。", "05-sound.md": "# 05　空间声与配乐 · {{project}}\n\n在 {{workspace}} 读取当前相机轨迹、门机事件、升降曲线和允许使用的声音文件。声音要求为 {{audio}}。成片长度为 {{duration}} 秒，画面速率为 {{fps}} fps，额外限制为 {{constraints}}。\n\n## 具体任务\n\n1. 逐个探测输入的实际采样率、声道数、样本数和时长。若缺少授权音乐，保留环境声和预留的音乐入点，并说明缺口。若要求原曲只放一遍，保留剩余的空间声时段。\n2. 用同一时基生成声音事件表。第 1 帧对应样本 0，第 n 帧起点为 round((n − 1) × 采样率 ÷ 帧率)。每个事件按绝对时刻计算，避免逐段取整积累偏差。\n3. 用落脚事件驱动脚步，停下和乘梯时去掉无依据的步声。门机跟随滑动，电梯加减速改变电机声。让门前、门后和玻璃隔断两侧的声场有所区别。\n4. 按空间停顿和观察重点分配音乐。需要回奏时，记录每段来源区间、入点、出点、增益和交叉淡化长度。叠加后复听最响处，确保细小的机械动作仍能辨认。\n\n## 交付与返修\n\n交付独立环境声、可用时的音乐分轨、立体声混音和时间表，默认 48 kHz、24 位 PCM。验证样本总数、峰值和两端静音。编码后解码核对首、中、尾的动作同步。全片偏移先查起始时间，渐进漂移先查帧率和重采样，个别动作偏移只修对应事件。", "06-render.md": "# 06　试渲、正式渲染与续渲 · {{project}}\n\n在 {{workspace}} 打开本轮确认的布景、相机与混音。目标为 {{resolution}}，恒定 {{fps}} fps，全长 {{duration}} 秒。遵守 {{constraints}}。优先检测当前实际可用的渲染器、编码器、显存和空闲磁盘。\n\n## 先测一段\n\n1. 选择同时包含反光、门框细线、远近变化和运动物体的连续片段。按最终时间间隔和原生分辨率试渲至少两秒。比较可用方案的边缘稳定性、暗部、反射和耗时。\n2. 用同一套色彩转换试编码后解码，确认位深、色彩标记、真实帧数、播放速度与声音。分别实测简单和复杂区域的每帧秒数、每帧字节数。按各段帧数加权估算总成本，另计母版、合片、副本和临时空间。\n3. 存储受限时优先缩小每批渲染范围，保留可重建分段和生成条件。若无法保证原生规格，报告瓶颈、缺帧范围和预计成本。预演和降规样片必须明确标出规格。\n\n## 正式执行\n\n按帧号划分互不重叠的连续区间。每帧在对应时刻实际渲染，禁止插帧、重复填充或借修改帧率延长。每段写入临时文件，通过帧数和可解码性检查后再入库。记录起止帧、实际耗时、字节数、输入摘要与输出摘要。输入需覆盖场景、动作、相机、着色器、渲染参数和编码设置。\n\n## 交付与返修\n\n恢复任务时逐段验证文件内容和输入摘要，只跳过完整匹配的段。交付分段清单、合片、观看版、可编辑剪辑时间线及确实在本机可执行的续渲命令。说明三维工程的预览与最终渲染有何差异。改变任一输入后，列出哪些缓存需要更新。", "07-review.md": "# 07　逐镜复核与验收 · {{project}}\n\n在 {{workspace}} 取参考表、上一版、当前候选成片、机位和导出记录。按 {{resolution}}、{{fps}} fps、{{duration}} 秒核对主片。\n\n画面要求　{{look}}。\n\n本轮约束　{{constraints}}。\n\n## 看哪里\n\n1. 从最终编码文件取画面。每段至少选进场、主要观察点、离场三帧。相同视角比较主体占比、消失点和遮挡，视角不同则检查空间关系与材质。每条记录包含时间码、帧号、参考编号、差距和下一步。\n2. 以原尺寸检查玻璃压条、金属高光、细线和近处曲面。播放相邻帧检查闪烁与重影。特别检查玻璃倒影、远处屏幕及边角有没有不允许出现的内容。\n3. 完整解码并核对帧数、首尾、显示时间戳间隔、章节和声音长度。检查换景前后亮度与运动变化，回看异常，不将正常开门、淡出或停顿误报成故障。\n4. 重新打开工程抽测首、中、尾和换景帧。确认相对路径、打包音轨、缓存、画幅与帧率。分别记录实时解码、抽帧目检和人工原速观看实际完成的范围。\n\n## 交付与返修\n\n交付并排对照、问题表、解码记录和验收结论。先处理缺帧、穿模、音画漂移与错误链接，再修构图、明暗和局部材质。一次只改变一类原因，保留同帧前后对照。更新受影响分段，重新合片并复核，记录仍然存在的局限。没有执行的检查一律标明。", "08-archive.md": "# 08　版本整理与交付 · {{project}}\n\n在 {{workspace}} 核对通过验收的版本、前序工程、剪辑依赖、分段清单和储存空间。先生成只读清单，划定允许归档、发布和保留在本地的范围。\n\n本轮约束　{{constraints}}。\n\n## 具体任务\n\n1. 分出当前可编辑工程、正在引用的依赖、独立历史版本、可重建缓存、临时测试文件和受限制输入。查实际引用关系，单靠名称或日期不作删除依据。\n2. 索引里写明每个版本的用途、时长、入口、依赖和相对路径。对计划迁移的文件核对大小和 SHA-256。需要节省空间时，优先对可压缩缓存做无损处理，按实际磁盘占用差额记录节省量。\n3. 在已授权范围内进行归档。迁移后核对摘要、相对路径和播放链接，复开受影响的工程。校验失败时保留原件，报告差异。不要为整理空间丢弃仍在使用的分段。\n4. 若本轮包含仓库同步，先列出允许提交的脚本、模板、示例和说明。检查实际待提交文件，排除未授权素材、完整母版、私人路径、凭据及缓存。推送后核对仓库可见性、提交摘要和 README 内的链接。\n\n## 交付与返修\n\n交付版本索引、文件清单、恢复方法、空间变化和已知缺口。用新工作目录试跑最小示例，写清哪些步骤可独立运行、哪些步骤需要额外输入。若工程离开原目录就无法加载，修复引用或补充依赖说明后再交付。"}];
+const names=Object.keys(docs), labels=['导演委托','参考核对','灰模通行','精模光影','运镜','声音','渲染','验收','归档'];
+const $=s=>document.getElementById(s),form=$('profile'),fields=Object.keys(preset);
+let active=0;
+const values=()=>Object.fromEntries(fields.map(k=>[k,['duration','fps'].includes(k)?Number(form.elements[k].value):form.elements[k].value]));
+function error(v){
+ if(!v||fields.some(k=>!Object.hasOwn(v,k))||Object.keys(v).length!==fields.length)return '请载入完整的九项配置。';
+ if(['duration','fps'].some(k=>!Number.isSafeInteger(v[k])||v[k]<1))return '秒数和帧率须为正整数。';
+ if(fields.some(k=>!['duration','fps'].includes(k)&&(typeof v[k]!=='string'||!v[k].trim()||/{{|}}/.test(v[k]))))return '请填写全部项目，并移除尚未替换的变量。';
+ if(!/^[1-9]\d*\s*[xX×]\s*[1-9]\d*$/.test(v.resolution))return '请填写分辨率，如 3840 × 2160。';
+ return '';
+}
+function ready(){const msg=error(values());$('msg').textContent=msg;if(msg)form.reportValidity();return !msg}
+function fill(o){fields.forEach(k=>form.elements[k].value=o[k]);refresh()}
+const textAt=i=>docs[names[i]].replace(/{{(\w+)}}/g,(_,k)=>values()[k])+'\n';
+function refresh(){
+ const v=values();$('title').textContent=v.project;$('metrics').textContent=[v.resolution,v.fps+' fps',v.duration+' 秒',(v.duration*v.fps).toLocaleString('en-US')+' 帧'].join('　 /　 ');
+ $('stage').textContent=names[active];$('number').textContent='第 '+(active+1)+' 阶段　/　共 9 阶段';$('msg').textContent=error(v);
+ [...$('stages').children].forEach((el,i)=>{el.classList.toggle('active',i===active);el.setAttribute('aria-pressed',i===active)});
+ $('last').disabled=active===0;$('next').disabled=active===8;
+ const res=$('result');res.replaceChildren();
+ for(const line of textAt(active).trimEnd().split('\n')){
+   if(/^#{1,2} /.test(line)){const title=document.createElement('section');title.textContent=line.replace(/^#+ /,'');res.append(title)}
+   else res.append(document.createTextNode(line+'\n'))
+ }
+}
+function choose(i){active=Math.min(8,Math.max(0,i));refresh()}
+labels.forEach((title,i)=>{const b=document.createElement('button'),num=document.createElement('b');num.textContent='0'+i;b.append(num,document.createTextNode(title));b.onclick=()=>choose(i);$('stages').append(b)});
+form.oninput=refresh;form.onsubmit=e=>e.preventDefault();$('last').onclick=()=>choose(active-1);$('next').onclick=()=>choose(active+1);
+function save(name,data){
+ if(!ready())return;const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([data],{type:name.endsWith('json')?'application/json;charset=utf-8':'text/markdown;charset=utf-8'}));a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);$('msg').textContent='已生成 '+name
+}
+$('one').onclick=()=>save(names[active],textAt(active));
+$('all').onclick=()=>save('all.md',names.map((_,i)=>textAt(i)).join('\n---\n\n'));
+$('save').onclick=()=>save('project.json',JSON.stringify(values(),null,2));
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ try{const val=JSON.parse((await e.target.files[0].text()).replace(/^\uFEFF/,'')),msg=error(val);if(msg)throw Error(msg);fill(val);$('msg').textContent='已载入参数'}
+ catch(err){$('msg').textContent='无法载入文件，请核对项目参数。'}finally{e.target.value=''}
+};
+$('copy').onclick=async()=>{
+ if(!ready())return;
+ try{await navigator.clipboard.writeText(textAt(active));$('msg').textContent='已复制当前阶段，包含你填写的项目参数。'}
+ catch(e){const area=document.createElement('textarea');area.value=textAt(active);$('result').before(area);area.select();if(document.execCommand('copy')){area.remove();$('msg').textContent='已复制。'}else{$('msg').textContent='请按 Ctrl+C 复制选中内容。'}}
+};
+fill(preset);
+</script></html>

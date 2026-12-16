@@ -1,0 +1,61 @@
+{
+  "frames": 28800,
+  "seconds": 240,
+  "metres": 301.728,
+  "steps": 453,
+  "maxspeed": 1.593,
+  "maxturn": 38.339,
+  "gates": 20,
+  "objects": 33396,
+  "lights": 188,
+  "segments": 13,
+  "transitions": 12,
+  "min_margin_m": 0.649479,
+  "door_open_fraction": 1.0,
+  "triangles": 5134402,
+  "elevator": {
+    "entrance": [
+      25521,
+      25629,
+      26006,
+      26112
+    ],
+    "exit": [
+      26616,
+      26724,
+      27229,
+      27346
+    ],
+    "travel": [
+      26121,
+      26599
+    ],
+    "handoff": 26361
+  },
+  "main": {
+    "codec": "hevc",
+    "profile": "Main 10",
+    "width": 3840,
+    "height": 2160,
+    "fps": "120/1",
+    "frames": 28800,
+    "chapters": 14,
+    "bytes": 4082736580,
+    "audio_hz": 48000,
+    "audio_correlation": 0.999992,
+    "realtime_decode": true
+  },
+  "hd": {
+    "codec": "h264",
+    "profile": "High",
+    "width": 1920,
+    "height": 1080,
+    "fps": "60/1",
+    "frames": 14400,
+    "chapters": 14,
+    "bytes": 982674254,
+    "audio_hz": 48000,
+    "audio_correlation": 0.999992,
+    "realtime_decode": false
+  }
+}

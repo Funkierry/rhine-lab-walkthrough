@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><title>光庭  /  莱茵生命实验室 · 步行参观</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--paper:#f3f1e9;--dark:#15302e;--soft:#35524e;--metal:#985426;--gold:#f3c277;--rule:#c3cabf;--code:Consolas,monospace;--song:STSong,SimSun,serif}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--dark);margin:0;font:15px/1.65 "Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+main{width:min(94%,1600px);margin:auto}a,button{font:inherit;color:inherit;cursor:pointer;text-decoration:none}button{border:none;background:none;padding:0}button:hover,a:hover{color:var(--metal)}button:focus-visible,a:focus-visible{outline:3px solid #e79c51;outline-offset:2px}h1,h2,p{margin:0}
+header,footer,.row,.top,.control,.legend,.item,.links{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:20px 0}.brand{display:flex;gap:21px;align-items:center}.mark{padding-right:17px;border-right:1px solid var(--rule);font:34px var(--song);letter-spacing:.16em}h1{font:500 19px/1.5 "Microsoft YaHei";letter-spacing:.12em}.sub,.small{font:12px/1.55 var(--code);letter-spacing:.14em;color:var(--soft)}.links{font-size:14px;gap:26px}.links a:last-child{background:var(--dark);padding:9px 17px;color:#f7ead2}.links a:last-child:hover{background:#356055}
+.screen{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(308px,1fr);background:var(--dark);color:#fffaf0}video{display:block;width:100%;align-self:center;aspect-ratio:16/9;background:#0d1b1a}
+aside{display:flex;flex-direction:column;justify-content:space-between;gap:7px;padding:20px 7%}.top,.legend{font:13px/1.4 var(--code);color:#b2c6bc}.top b{font:16px var(--code);color:var(--gold);letter-spacing:.08em}h2{font:30px/1.4 var(--song);font-weight:400;letter-spacing:.11em;margin-top:8px}.top #progress{font:14px var(--code);letter-spacing:.08em}.legend{padding:9px 0;border-top:1px solid #45605c;font-size:12px}.legend b{color:var(--gold);font-weight:400}
+#plan{width:min(19.2vw,328px);max-width:100%;height:auto;display:block;align-self:center}
+#act{text-align:center;font-size:14px;color:#f8dca9;letter-spacing:.15em}
+#range{display:flex;height:5px;margin:0;gap:2px;background:var(--paper)}#range button{flex-shrink:0;background:#aab9b1}#range button[aria-current=true]{background:#c7783f}#range button:hover{background:#51331c}
+.control{margin:18px 0 12px;gap:25px}.control h3{font-weight:500;font-size:17px;letter-spacing:.11em;margin:0}.tool{display:flex;gap:22px;align-items:center;font-size:14px}.tool [aria-pressed=true]{color:var(--metal);border-bottom:1px solid}.tool span{color:var(--rule)}.tool button:disabled{opacity:.36;cursor:default}
+#stops{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:11px 12px}
+#stops button{position:relative;display:block;text-align:left;min-width:0;border-bottom:2px solid transparent}
+#stops img{display:block;width:100%;object-fit:cover;aspect-ratio:2.2;filter:saturate(.77) brightness(.97)}#stops .item{font-size:14px;gap:3px;white-space:nowrap;padding:4px 1px}
+#stops time{font:12px var(--code);color:var(--soft)}
+#stops small{position:absolute;left:0;top:0;background:#15302edc;color:white;padding:3px 7px;font:13px var(--code)}
+#stops button[aria-current=true]{color:var(--metal);border-color:var(--metal)}
+#stops button[aria-current=true] small{background:var(--metal)}#stops button:hover img,#stops button[aria-current=true] img{filter:none}
+.notes{margin-top:21px;border-top:1px solid var(--rule);padding-top:17px;display:grid;grid-template-columns:3fr 2fr;gap:4%}h3{font-size:18px;margin:0 0 6px;letter-spacing:.06em;font-weight:500}#summary{max-width:600px;color:var(--soft);line-height:1.95}
+#cues{display:grid;grid-template-columns:1fr 1fr;gap:7px 23px;align-content:center}#cues button{text-align:left;font-size:14px}#cues time{font:14px var(--code);margin-right:10px;color:var(--metal)}#cues button[aria-current=true]{text-decoration:underline;text-underline-offset:5px}
+footer{border-top:1px solid var(--rule);margin:19px 0 24px;padding-top:12px;color:var(--soft);font-size:12px}
+dialog{padding:17px 20px 20px;width:min(95vw,1570px);background:var(--paper);border:none;color:var(--dark)}dialog::backdrop{background:#0b2320d9}dialog .row{margin-bottom:15px}dialog img{display:block;width:100%}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}figure{margin:0}figcaption{margin:7px 0 2px;color:var(--soft);font-size:13px}
+@media(min-width:1420px){#stops img{aspect-ratio:2.72}}
+@media(max-width:1190px){aside{padding:14px 6%}#plan{width:18vw}.screen{grid-template-columns:minmax(0,2.5fr) minmax(265px,1fr)}h2{font-size:25px}#stops .item{display:block;font-size:13px}#stops time{display:block;margin-top:1px}#cues{gap:6px;grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.links{gap:12px;font-size:13px}.sub{display:none}.mark{font-size:25px}.brand{gap:13px}h1{font-size:17px}.notes{display:block}#cues{margin:12px 0}.screen{grid-template-columns:minmax(0,2.45fr) minmax(232px,1fr)}aside{padding:10px 5%;gap:4px}.legend{font-size:11px}.top b{font-size:14px}h2{font-size:21px}.control{gap:9px;flex-wrap:wrap}.tool{gap:15px}}
+@media(max-width:770px){header{padding:14px 0;gap:8px;flex-wrap:wrap}.links a:last-child{background:none;color:var(--metal);padding:0}.links a:last-child:hover{background:none}.links{gap:16px}.screen{display:block}aside{display:grid;grid-template-columns:1fr 35%;gap:7px 18px;padding:12px 4%}#plan{width:100%;max-width:180px;grid-area:1/2/4/3}.legend{grid-column:1/-1;justify-content:flex-start;gap:17px;font-size:12px;padding:7px 0 0}#act{text-align:left;font-size:13px;letter-spacing:.04em}.control h3{font-size:15px}.tool{gap:12px;font-size:13px;flex-wrap:wrap}#stops{grid-template-columns:repeat(4,1fr);gap:8px}#stops img{aspect-ratio:1.7}#stops small{font-size:11px;padding:2px 5px}.pair{display:block}figure+figure{margin-top:16px}.notes,#cues button{font-size:14px}#cues time{display:block;font-size:13px}footer{flex-wrap:wrap}dialog{padding:13px}.brand{gap:9px}h1{letter-spacing:.03em}.mark{padding-right:8px}#progress{font-size:12px!important}}
+</style></head>
+<body><main><header>
+<div class="brand"><span class="mark">光庭</span><div><h1>莱茵生命实验室 · 步行参观</h1><div class="sub">RHINE LAB　 /　 FIRST PERSON　　04:00</div></div></div>
+<div class="links"><a href="@HD@">观看版　1080p60 ↗</a><a href="@HIGH@">原片　4K 120 fps ↗</a></div>
+</header>
+<section class="screen">
+<video controls playsinline preload="metadata" id="film" src="@HD@" poster="@POSTER@"></video>
+<aside><div><div class="top"><b id="num"></b><span id="progress"></span></div><h2 id="place"></h2></div>
+<canvas id="plan" width="720" height="720" aria-label="局部平面图、步行路线和当前视野方向"></canvas><p id="act"></p>
+<div class="legend"><b id="metres"></b><span id="tilt"></span><span id="scale"></span></div>
+</aside></section>
+<nav aria-label="分段时间轴" id="range"></nav>
+<div class="control"><h3>参观路线</h3><div class="tool"><button id="art">对照原画</button><button id="loop" aria-pressed="false">循环本段</button><span>│</span><button id="prev">← 上一站</button><button id="next">下一站 →</button></div></div>
+<nav aria-label="地点选择" id="stops"></nav>
+<section class="notes"><div><h3 id="heading"></h3><p id="summary"></p></div><div id="cues"></div></section>
+<footer><span>金线为行走轨迹，扇面为水平视野。平面图取自三维场景，连廊与楼层关系为本片设计。</span><span>空格播放或暂停　·　左右键切换地点</span></footer>
+<dialog id="compare"><div class="row"><strong id="pairtitle"></strong><button id="close">关闭　×</button></div>
+<div class="pair"><figure><img id="cg" alt="用户提供的场景原画"><figcaption id="refname"></figcaption></figure>
+<figure><img id="still" alt="本片第一人称画面"><figcaption id="stillname"></figcaption></figure></div></dialog>
+</main><script>
+const items=@ROUTE@,el=id=>document.getElementById(id),v=el('film'),ctx=el('plan').getContext('2d'),box=el('compare');
+const z=n=>String(n).padStart(2,'0'),tm=t=>z(Math.floor(t/60))+':'+z(Math.floor(t%60)),mk=(tag,txt)=>{let b=document.createElement(tag);b.textContent=txt;return b};
+let active=-1,last=-1,phase=-1,loop=false,back=false;
+const maps=items.map(r=>{let im=new Image;im.src=r.map;return im});
+const bars=[],tabs=items.map((r,i)=>{
+ let b=mk('button',''),im=new Image,seg=mk('button','');im.src=r.thumb;im.alt='';
+ let name=mk('span',r.name);name.className='item';name.append(mk('time',tm(r.a/120)));
+ b.append(im,mk('small',z(i+1)),name);seg.title=r.name;seg.setAttribute('aria-label',r.name);seg.style.flexGrow=r.b-r.a;
+ b.onclick=seg.onclick=()=>jump(i);el('stops').append(b);el('range').append(seg);bars.push(seg);return b
+});
+function jump(i,t){let row=items[(i+14)%14],sec=t??row.a/120;v.currentTime=sec+.001;last=-1;draw(sec+.001)}
+function draw(t){
+ let i=items.findIndex(r=>t<r.b/120-.00001);if(i<0)i=13;const r=items[i];
+ if(active!==i){
+  active=i;last=phase=-1;
+  el('place').textContent=r.name;el('num').textContent=z(i+1)+' / 14';
+  el('scale').textContent='图宽 '+r.span+' m';el('heading').textContent=r.title;el('summary').textContent=r.body;
+  el('art').disabled=!r.art;el('art').textContent=r.art?'对照原画':r.ref?'未附原画':'新增空间';
+  tabs.forEach((b,k)=>{b.setAttribute('aria-current',k===i);bars[k].setAttribute('aria-current',k===i)});
+  el('cues').replaceChildren();
+  for(const [s,name] of r.cues){let b=mk('button',name);b.prepend(mk('time',tm(s)));b.onclick=()=>jump(i,s);el('cues').append(b)}
+  el('act').textContent='进入'+r.name;
+ }
+ const h=r.cues.filter(x=>x[0]<=t+.005).length-1;
+ if(h!==phase){
+  phase=h;el('act').textContent=phase<0?'进入'+r.name:r.cues[h][1];
+  Array.from(el('cues').children).forEach((b,j)=>b.setAttribute('aria-current',j===h))
+ }
+ let j=Math.min(r.steps.length-1,Math.max(0,Math.round((t*120-r.a)/6)));
+ el('progress').textContent=tm(t)+' / 04:00';
+ if(!maps[i].naturalWidth||last===j)return;last=j;
+ const [x,y,yaw,d,pitch]=r.steps[j];
+ el('metres').textContent='已走 '+d.toFixed(1)+' m';el('tilt').textContent=Math.abs(pitch)<1.5?'平视':(pitch>0?'仰视 ':'俯视 ')+Math.abs(Math.round(pitch))+'°';
+ ctx.setTransform(7.2,0,0,7.2,0,0);ctx.drawImage(maps[i],0,0,100,100);ctx.translate(x,y);ctx.rotate(yaw*Math.PI/180);
+ let g=ctx.createRadialGradient(0,0,0,0,0,36);g.addColorStop(0,'#d3ffe8ce');g.addColorStop(1,'#cbffe502');
+ ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,36,-2.289,-.853);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#12332f';ctx.fillStyle='#fff9e9';ctx.lineWidth=.59;ctx.beginPath();ctx.moveTo(0,-4.7);ctx.lineTo(2.8,2.56);ctx.lineTo(0,1.5);ctx.lineTo(-2.8,2.56);ctx.closePath();ctx.fill();ctx.stroke();
+}
+function tick(){
+ if(loop&&active>=0&&!v.paused&&!v.seeking&&v.currentTime>=items[active].b/120-.013)jump(active);
+ draw(v.currentTime);requestAnimationFrame(tick)
+}
+el('prev').onclick=()=>jump(active-1);el('next').onclick=()=>jump(active+1);
+el('loop').onclick=()=>{loop=!loop;el('loop').setAttribute('aria-pressed',loop);el('loop').textContent=loop?'取消循环':'循环本段'};
+v.onended=()=>{if(loop){jump(active);v.play()}};
+el('art').onclick=()=>{const q=items[active];if(!q.art)return;back=!v.paused;v.pause();el('cg').src=q.art;el('still').src=q.image;el('pairtitle').textContent=q.name+'　 /　空间对照';el('refname').textContent='参考原画　CG '+z(q.ref);el('stillname').textContent='正式版抽帧　'+tm(q.sample)+'　·　第一人称机位';box.showModal()};
+box.onclose=()=>{if(back)v.play()};el('close').onclick=()=>box.close();
+document.onkeydown=e=>{
+ if(box.open||e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='VIDEO')return;
+ if(e.key==='ArrowRight'){e.preventDefault();jump(active+1)}
+ if(e.key==='ArrowLeft'){e.preventDefault();jump(active-1)}
+ if(e.code==='Space'){e.preventDefault();v.paused?v.play():v.pause()}
+};
+tick()
+</script></body></html>

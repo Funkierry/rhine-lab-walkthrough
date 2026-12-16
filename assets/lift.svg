@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 404" width="1160" height="404" role="img">
+<title>用两道关闭的电梯门衔接布景</title>
+<rect width="1160" height="404" fill="#102f2e" rx="12"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#f8f5e9" font-size="18">
+<text x="32" y="43" font-size="27" fill="#f7f4e9" text-anchor="start">电梯里的四秒钟</text>
+<text x="1120" y="41" font-size="16" fill="#bfd5c9" text-anchor="end">L12    /    120 fps    ·    帧号从 1 开始</text>
+<path d="M174.0 94V310" stroke="#305451"/>
+<text x="174.0" y="82" font-size="16" fill="#bcd1c9" text-anchor="middle">03:32</text>
+<path d="M289.5 94V310" stroke="#305451"/>
+<text x="289.5" y="82" font-size="16" fill="#bcd1c9" text-anchor="middle">03:34</text>
+<path d="M405.0 94V310" stroke="#305451"/>
+<text x="405.0" y="82" font-size="16" fill="#bcd1c9" text-anchor="middle">03:36</text>
+<path d="M520.5 94V310" stroke="#305451"/>
+<text x="520.5" y="82" font-size="16" fill="#bcd1c9" text-anchor="middle">03:38</text>
+<path d="M636.0 94V310" stroke="#305451"/>
+<text x="636.0" y="82" font-size="16" fill="#bcd1c9" text-anchor="middle">03:40</text>
+<path d="M751.5 94V310" stroke="#305451"/>
+<text x="751.5" y="82" font-size="16" fill="#bcd1c9" text-anchor="middle">03:42</text>
+<path d="M867.0 94V310" stroke="#305451"/>
+<text x="867.0" y="82" font-size="16" fill="#bcd1c9" text-anchor="middle">03:44</text>
+<path d="M982.5 94V310" stroke="#305451"/>
+<text x="982.5" y="82" font-size="16" fill="#bcd1c9" text-anchor="middle">03:46</text>
+<path d="M1098.0 94V310" stroke="#305451"/>
+<text x="1098.0" y="82" font-size="16" fill="#bcd1c9" text-anchor="middle">03:48</text>
+<rect x="496.9" y="94" width="242.6" height="216" fill="#214b46"/>
+<text x="32" y="140" font-size="19" fill="#f7f4e9" text-anchor="start">入口门</text>
+<path d="M174 146H212.5L264.5 112H445.9L496.9 146H1098" fill="none" stroke="#b2d8c4" stroke-width="4"/>
+<text x="32" y="282" font-size="19" fill="#f7f4e9" text-anchor="start">出口门</text>
+<path d="M174 288H739.5L791.4 254H1034.5L1090.8 288H1098" fill="none" stroke="#b2d8c4" stroke-width="4"/>
+<text x="32" y="213" font-size="19" fill="#f7f4e9" text-anchor="start">轿厢高度</text>
+<path d="M174 238H501.2C608.2 238 624.3 176 731.3 176H1098" fill="none" stroke="#ffbd70" stroke-width="4"/>
+<text x="191" y="221" font-size="16" fill="#f9c889" text-anchor="start">0 m</text>
+<text x="1098" y="165" font-size="16" fill="#f9c889" text-anchor="end">+4.585 m</text>
+<path d="M616.7 96V315" stroke="#ffd18b" stroke-width="2" stroke-dasharray="6 5"/><circle cx="616.7" cy="207" r="6" fill="#ffd18b"/>
+<text x="628.7" y="130" font-size="18" fill="#ffd18b" text-anchor="start">换景</text>
+<text x="32" y="353" font-size="18" fill="#f7f4e9" text-anchor="start">03:37.59  入口门关严</text>
+<text x="571" y="353" font-size="19" fill="#ffd18b" text-anchor="middle">03:39.67  第 26,361 帧切换布景</text>
+<text x="1120" y="353" font-size="18" fill="#f7f4e9" text-anchor="end">03:41.79  出口门开始打开</text>
+<text x="32" y="384" font-size="15" fill="#a9c4ba" text-anchor="start">曲线示意开度与高度。时刻来自门机事件表和升降轨迹。</text>
+</g></svg>
