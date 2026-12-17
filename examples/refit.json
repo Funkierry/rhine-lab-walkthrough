@@ -1,0 +1,44 @@
+{
+  "seconds": 240.0,
+  "frames": 28800,
+  "fps": 120,
+  "chapters": 18,
+  "horizontal_m": 475.154,
+  "lift_frames": [
+    26273,
+    26765
+  ],
+  "lift_rise_m": 4.585,
+  "meshes": 32513,
+  "lights": 342,
+  "relief_objects": 101,
+  "corridors": 20,
+  "junctions": 8,
+  "door_systems": 22,
+  "door_cycles": 23,
+  "crossings": 26,
+  "eye_margin_m": 0.616265,
+  "audio_hz": 48000,
+  "audio_channels": 2,
+  "checks": {
+    "decoded_4k": 28800,
+    "constant_pts": true,
+    "jump_candidates": 0,
+    "review_items": 0
+  },
+  "deliveries": [
+    {
+      "frames": 28800,
+      "seconds": 240,
+      "fps": 120,
+      "chapters": 18
+    },
+    {
+      "frames": 14400,
+      "seconds": 240,
+      "fps": 60,
+      "chapters": 18
+    }
+  ],
+  "footfalls": 572
+}

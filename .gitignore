@@ -25,6 +25,14 @@
 !/pipeline/Tour/src/*.vert
 !/pipeline/Tour/src/*.html
 !/pipeline/Tour/src/*.cjs
+!/pipeline/Court/src/*.py
+!/pipeline/Court/src/*.glsl
+!/pipeline/Court/src/*.vert
+!/pipeline/Court/src/*.html
+!/pipeline/Court/src/*.cjs
+pipeline/Court/Refit/
+pipeline/Court/audio/
+pipeline/Court/refs/
 **/__pycache__/
 **/.cache/
 **/.venv/

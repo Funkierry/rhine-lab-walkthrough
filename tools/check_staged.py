@@ -6,10 +6,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ALLOW = re.compile(
     r"(?:\.gitignore|\.gitattributes|README\.md|workflow\.py|requirements\.txt|"
-    r"docs/[\w-]+\.md|docs/prompt-desk\.html|assets/(?:desk|gallery|hero_02|hero_09|hero_13|hero_14|labProof)\.jpg|"
-    r"assets/lift\.svg|examples/(?:case\.json|locations\.csv|doors\.csv)|profiles/film\.json|"
+    r"docs/[\w-]+\.md|docs/prompt-desk\.html|assets/(?:desk|gallery|hero_02|hero_09|hero_13|hero_14|labProof|refit-(?:garden|entry|office|research))\.jpg|"
+    r"assets/(?:lift|court)\.svg|examples/(?:case\.json|locations\.csv|doors\.csv|refit\.json|chapters\.csv|passages\.csv)|profiles/film\.json|"
     r"prompts/[\w-]+\.md|tools/[\w-]+\.(?:html|py)|tests/[\w-]+\.(?:py|cjs)|"
-    r"pipeline/src/(?:\w+\.py|grade\.json)|pipeline/Tour/src/[\w-]+\.(?:glsl|py|vert|html|cjs))"
+    r"pipeline/src/(?:\w+\.py|grade\.json)|pipeline/(?:Court|Tour)/src/[\w-]+\.(?:glsl|py|vert|html|cjs))"
 )
 PRIVATE = re.compile(
     r"(?i)\b[A-Z]:[\\/]|/(?:Users|home)/[\w.-]+/|"

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双庭环线　·　长廊精修对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ea;color:#173d36;font:15px/1.55 "Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+main{width:min(96%,1440px);margin:auto;padding:20px 10px}header,nav,.bar,.tools,section{display:flex;align-items:center;gap:14px}header{justify-content:space-between;border-bottom:1px solid #647d71;padding:0 0 15px}h1{font-size:clamp(19px,2vw,28px);margin:0;letter-spacing:.06em}h1 span{font-weight:400;font-size:.66em;letter-spacing:.1em}a,button{color:inherit;cursor:pointer;text-decoration:none;border:0;background:none;padding:0;font:inherit}a:hover,button:hover{color:#b76a32}nav a:first-child{font-size:14px}nav a:last-child{padding:9px 14px;background:#163d37;color:white;font-size:14px}
+.bar{justify-content:space-between;padding:14px 0 11px;flex-wrap:wrap}strong{font-size:22px}#count,time{font:14px Consolas,monospace;color:#95502d}.tools{gap:5px}button{border:1px solid #9aaa99;padding:5px 12px;font-size:14px}button[aria-pressed=true]{background:#173d36;color:white}
+#stage{position:relative;aspect-ratio:16/9;max-width:calc(60vh * 16 / 9);margin:auto;isolation:isolate;--pct:45%;background:#273730;touch-action:pan-y}
+#stage img{pointer-events:none;user-select:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#stage #old{clip-path:inset(0 calc(100% - var(--pct)) 0 0)}
+#stage label{position:absolute;top:13px;left:13px;background:#0f2723ce;color:white;font-size:13px;letter-spacing:.12em;padding:4px 10px;pointer-events:none}
+#stage #labelR{left:auto;right:13px}
+#line{position:absolute;top:0;bottom:0;left:var(--pct);width:2px;background:#fffdf2;pointer-events:none;box-shadow:0 0 5px #172a2166}
+#line:after{position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);content:'‹　›';width:43px;height:43px;line-height:39px;font:23px/39px Arial;text-align:center;letter-spacing:-.06em;background:#fffdf2;color:#193d37;border-radius:50%;box-shadow:0 2px 8px #142d3255}
+#range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+#stage:focus-within{outline:2px solid #bc7f4e;outline-offset:2px}
+figcaption{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:14px 0;color:#3b5249}
+figcaption a{font-weight:bold;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}figure{margin:0 auto}
+#tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+#tabs button{display:flex;align-items:center;justify-content:space-between;border:0;border-bottom:1px solid #b4c1b7;padding:9px 12px;gap:4px;white-space:nowrap}
+#tabs button[aria-pressed=true] time{color:#ffddaf}
+#tabs time{font-size:13px}footer{font-size:13px;display:flex;justify-content:space-between;gap:12px;color:#5b6c60;padding:14px 0}
+@media(max-width:940px){#tabs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:680px){main{padding:12px 3px}h1 span{display:block;font-size:13px}nav{gap:8px}nav a{font-size:12px!important}nav a:last-child{padding:7px 8px}.bar,section{gap:8px}.bar{padding:8px 0}strong{font-size:18px}.tools{width:100%;justify-content:space-between}.tools button{font-size:12px;padding:4px 9px}#tabs{grid-template-columns:repeat(2,1fr)}#tabs button{font-size:13px;padding:9px 5px}figcaption{margin:8px 0;display:block;font-size:13px}figcaption a{display:block;margin:8px 0}footer{font-size:11px;flex-wrap:wrap}#stage label{font-size:11px;top:6px;left:6px;padding:2px 5px}#stage #labelR{right:6px}#line:after{width:32px;height:32px;font:16px/29px Arial}}
+</style></head>
+<body><main>
+<header><h1>双庭环线　<span>长廊精修对照</span></h1><nav><a href="双庭环线放映页.html">路线放映页 ↗</a><a href="Rhine_Court_4K120.mp4">4K 120 帧 ↗</a></nav></header>
+<div class="bar"><section><span id="count"></span><strong id="title"></strong><time id="clock"></time></section>
+<div class="tools"><button id="back" aria-label="上一个机位">←</button>
+<button data-v="100">原版</button><button data-v="45">拖动对照</button><button data-v="0">精修版</button>
+<button id="next" aria-label="下一个机位">→</button></div></div>
+<figure><div id="stage"><img id="fresh" alt="精修版画面"><img id="old" alt="原版画面">
+<label id="labelL" for="range">原版</label><label id="labelR" for="range">精修版</label>
+<div id="line"></div><input aria-label="调整画面对照位置" id="range" type="range" min="0" max="100" step="0.1" value="45"></div>
+<figcaption><span id="detail"></span><a id="play">从这里播放 ↗</a></figcaption></figure>
+<div id="tabs"></div><footer><span>拖动分隔线查看细节　·　按左右键切换机位</span><span id="frame"></span></footer>
+</main>
+<script>
+const views=@@SHOTS@@,el=id=>document.getElementById(id),pad=n=>('0'+n).slice(-2),tc=f=>pad(Math.floor((f-1)/7200))+':'+pad(Math.floor((f-1)/120)%60);
+let current=0;
+function split(p){
+ const v=Number(p);el('stage').style.setProperty('--pct',v+'%');el('range').value=v;
+ el('line').hidden=!v||v===100;el('labelL').hidden=v<13;el('labelR').hidden=v>87;
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==(v>0&&v<100?45:v)))
+}
+function choose(n){
+ current=(n+views.length)%views.length;
+ const [f,title,info]=views[current],id=pad(current+1);
+ el('old').src='Views/'+id+'a.jpg';el('fresh').src='Views/'+id+'b.jpg';
+ el('title').textContent=title;el('count').textContent=id+' / '+views.length;el('clock').textContent=tc(f);
+ el('detail').textContent=info;el('frame').textContent='同机位　·　第 '+f+' 帧　/　28,800';
+ el('play').href='Rhine_Court_1080p60.mp4#t='+((f-1)/120).toFixed(5);
+ [...el('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===current))
+}
+views.forEach(([f,name],i)=>{let b=document.createElement('button');b.innerHTML='<span>'+pad(i+1)+'　'+name+'</span><time>'+tc(f)+'</time>';b.onclick=()=>choose(i);el('tabs').appendChild(b)});
+el('range').oninput=e=>split(e.target.value);document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>split(b.dataset.v));
+el('back').onclick=()=>choose(current-1);el('next').onclick=()=>choose(current+1);
+document.onkeydown=e=>{if(e.target===el('range'))return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();choose(current+(e.key==='ArrowLeft'?-1:1))}};
+choose(0);split(45)
+</script></body></html>

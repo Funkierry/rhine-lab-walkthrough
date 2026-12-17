@@ -64,8 +64,49 @@ def export(profile):
     print(dest)
 
 
+COURT = "pipeline/Court/"
+REFIT_STAGES = ("refit", "refit-model", "refit-check", "refit-preview", "refit-audio",
+                "refit-render", "refit-release", "refit-audit", "refit-edit", "refit-page")
+
+
+def refit_steps(stage, segment=None):
+    """Build the continuous Court model and its media, independent of the Tour timeline."""
+    if segment is not None and (stage != "refit-render" or segment not in range(1, 13)):
+        raise ValueError("--segment 只用于 refit-render 的第 1 至 12 段")
+    blender = os.environ.get("RHINE_BLENDER", "blender")
+    base = COURT + "Promenade.blend"
+    scene = COURT + "Refit/Promenade.blend"
+
+    def py(tool, *args):
+        return [sys.executable, "-B", COURT + "src/" + tool + ".py", *map(str, args)]
+
+    def blend(tool, *args, project=None):
+        script = "pipeline/src/build.py" if tool == "build" else COURT + "src/" + tool + ".py"
+        return [blender, "-b", project or "--factory-startup", "--python-exit-code", "5",
+                "-P", script, "--", *map(str, args)]
+
+    stages = {
+        "refit-model": [py("motion"), *[blend("build", i) for i in ROOMS],
+                        blend("rooms"), blend("assemble"), blend("refit_build", project=base)],
+        "refit-check": [blend("refit_tool", op, project=scene) for op in ("audit", "capture")],
+        "refit-preview": [py("refit_tool", "preview", 960, 1055, 4101, 9389, 15477, 19549)],
+        "refit-audio": [py("sound_court")],
+        "refit-render": [py("refit_tool", "produce", *([segment] if segment else []))],
+        "refit-release": [py("refit_master", op) for op in ("pack", "view")],
+        "refit-audit": [py("refit_master", "verify"), py("refit_review", "audit"),
+                        [sys.executable, "-B", "tools/refit_report.py"]],
+        "refit-edit": [blend("refit_review", "edit")],
+        "refit-page": [py("refit_review", "page")],
+    }
+    if stage == "refit":
+        return [cmd for commands in stages.values() for cmd in commands]
+    return stages[stage]
+
+
 def steps(stage, segment=None):
     """Return argv arrays. Every stage is explicit, never a shell string."""
+    if stage in REFIT_STAGES:
+        return refit_steps(stage, segment)
     python = sys.executable
     blender = os.environ.get("RHINE_BLENDER", "blender")
     def py(tool, *args):
@@ -146,10 +187,10 @@ def doctor():
             missing.append(name)
         if path and name == "ffmpeg":
             for option, features in (("-encoders", ["h264_nvenc", "hevc_nvenc"]),
-                                     ("-filters", ["scale_cuda"])):
+                                     ("-filters", ["scale_cuda", " ass "])):
                 info = sp.check_output([path, "-hide_banner", option], text=True, errors="replace")
                 missing += [f for f in features if f not in info]
-    print(f"剩余 {shutil.disk_usage(ROOT).free/1e9:.1f} GB。仅检查工具与编译选项，实际显卡能力请用 demo 和 sample 验证。")
+    print(f"剩余 {shutil.disk_usage(ROOT).free/1e9:.1f} GB。仅检查工具与编译选项，实际显卡能力请用 refit-preview 和 refit-render --segment 1 验证。")
     if missing:
         raise ValueError("完整渲染环境缺少 " + ", ".join(missing))
 
@@ -163,7 +204,7 @@ def main():
     for name in ("run", "plan"):
         p = sub.add_parser(name)
         p.add_argument("stage", choices=["motion", "demo", "rooms", "assemble", "sample", "preview",
-                                         "render", "release", "audit", "full"])
+                                         "render", "release", "audit", "full", *REFIT_STAGES])
         p.add_argument("--segment", type=int)
     args = cli.parse_args()
     if args.op == "prompts":

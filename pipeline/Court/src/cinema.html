@@ -1,0 +1,97 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双庭环线　｜　长廊精修</title>
+<style>
+:root{--paper:#f5f3e9;--leaf:#103433;--pine:#184942;--faint:#516a61;--cider:#a9481e;--rule:#c5cbc0}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--leaf);font:15px/1.6 "Microsoft YaHei",Arial,sans-serif}
+main{margin:auto;padding:0 3.2vw;width:min(100%,1820px)}
+header,.id,.controls,.stat,.screenbar,footer,.maphead,.bottom,nav{display:flex;align-items:center;justify-content:space-between;gap:15px}
+header{border-bottom:1px solid var(--leaf);padding:21px 0 18px;margin-bottom:23px}
+.id{gap:25px}.id svg{width:92px;height:56px}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,2.2vw,33px);letter-spacing:.16em;line-height:1.27;font-weight:580}
+.id p,small,footer,.maphead,#clock,.stop time,.stop span,.stat,.tag{font:13px/1.5 Consolas,"Microsoft YaHei",sans-serif;letter-spacing:.065em;color:var(--faint)}
+.id p{margin-top:4px}a{color:inherit;text-underline-offset:4px;text-decoration:none}
+a:hover{text-decoration:underline}button{color:inherit;font:inherit;cursor:pointer;border:none;background:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid #c65415;outline-offset:2px}
+nav{gap:21px}.primary{font-size:14px;color:var(--paper);background:var(--leaf);padding:.61em 1.3em}
+.screen{display:grid;grid-template-columns:minmax(0,2.28fr) minmax(300px,1fr);gap:2.3vw}
+.video{position:relative;aspect-ratio:16/9;background:#0c1616}
+video{width:100%;height:100%;object-fit:contain;display:block}#err{position:absolute;left:7%;right:7%;bottom:25%;background:var(--paper);padding:20px;color:var(--leaf)}#err a{text-decoration:underline}
+.screenbar{padding-top:17px}.now{display:flex;gap:19px;align-items:center}.now h2{font-size:clamp(16px,1.5vw,25px);font-weight:600;letter-spacing:.04em}.tag{color:var(--cider);font-size:14px}#clock{font-size:15px;letter-spacing:.01em}.controls{gap:3px}
+.controls button{font-size:18px;padding:0 12px;border:1px solid var(--rule)}.controls button:hover{color:white;background:var(--leaf)}
+#bar{width:100%;display:block;height:8px;background:#d9dece;position:relative;margin:14px 0 6px}#bar span{position:absolute;inset:0 auto 0 0;background:var(--pine)}
+#bar i{position:absolute;top:0;width:2px;height:100%;background:var(--paper)}
+.bottom{margin-top:14px}.bottom button{padding:0;color:var(--leaf);border-bottom:1px solid var(--faint);font-size:14px}
+aside{display:flex;flex-direction:column;justify-content:space-between}
+.maphead,.stat{font-size:14px}.maphead{padding:2px 0 12px}.maphead a{color:var(--leaf);letter-spacing:.02em}
+.map{border:1px solid var(--rule);display:block;position:relative;margin:0}.map svg{display:block;width:100%}
+.stat{padding:14px 0 3px;flex-wrap:wrap;gap:3px}.stat strong{color:var(--leaf);font-weight:500}#height{color:var(--cider)}
+.chapters{display:grid;grid-template-columns:repeat(6,1fr);column-gap:22px;row-gap:0;margin:24px 0 22px;padding:4px 0}
+.stop{padding:13px 4px;display:flex;gap:11px;align-items:center;border-top:1px solid var(--rule);font-size:14px;text-align:left;line-height:1.4}
+.stop time{margin-left:auto}.stop span{color:var(--cider)}.stop b{font-weight:500}
+.stop:hover,.stop[aria-current=true]{background:#e4e9db}.stop[aria-current=true]{color:var(--paper);background:var(--leaf)}
+.stop[aria-current=true] span{color:#ffc685}.stop[aria-current=true] time{color:#cde7d9}
+footer{font-size:12px;padding:14px 0 26px;border-top:1px solid var(--rule)}
+@media(max-width:1390px){.chapters{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:940px){main{padding:0 3vw}.screen{grid-template-columns:1fr}.id{gap:11px}.id svg{width:60px}.id p{font-size:11px}header{padding:14px 0;margin-bottom:15px}.primary{padding:.5em .9em}nav>a:not(.primary){display:none}.side{max-width:500px;margin:auto}aside{width:min(100%,460px);margin:15px auto 0}.chapters{margin-top:16px} .map{max-height:none}}
+@media(max-width:665px){.chapters{grid-template-columns:repeat(2,1fr);column-gap:9px} .stop{gap:5px;font-size:13px}.stop span{display:none}.stop time,small,footer{font-size:11px} .now{gap:6px}.tag{font-size:12px}#clock{font-size:13px}.controls button{font-size:14px;padding:1px 5px}.bottom{gap:4px;flex-wrap:wrap}.stat{font-size:13px} .screenbar{flex-wrap:wrap;gap:6px}footer{flex-wrap:wrap}.bottom button{font-size:12px}}
+@media(max-width:500px){header{gap:5px}.id{gap:7px}.id svg{width:49px}.id p{font-size:10px;letter-spacing:0;white-space:nowrap}nav .primary{font-size:12px;white-space:nowrap;padding:.65em .75em}nav{gap:0}}@media(max-width:338px){header .id p{display:none}}
+</style></head><body><main>
+<header><div class="id"><svg viewBox="20 19 228 137" aria-label="RHINE LAB">@BRAND@</svg><div><h1>双庭环线</h1><p>长廊精修　/　第一人称参观</p></div></div>
+<nav><a href="总平面.svg" target="_blank">园区总平面 ↗</a><a class="primary" href="@FULL@">4K 120 帧原片 ↗</a></nav></header>
+<div class="screen">
+<section><div class="video"><video id="film" controls playsinline preload="metadata" poster="步行封面.jpg" src="@SMALL@"></video>
+<div id="err" hidden>浏览器未能播放视频。请用本地播放器打开 <a href="@SMALL@">1080p 观看版</a> 或 <a href="@FULL@">4K 原片</a>。</div></div>
+<div class="screenbar"><div class="now"><span class="tag" id="number">01 / 18</span><h2 id="name">特里蒙街区</h2></div>
+<div class="controls"><span id="clock">00:00 / 04:00</span>　<button id="prev" aria-label="上一处">←</button><button id="next" aria-label="下一处">→</button></div></div>
+<div id="bar"><span id="fill"></span></div><div class="bottom"><small>左右键切换地点　·　空格播放或暂停</small><button id="quality">当前 1080p60　/　切至 4K120</button></div></section>
+<aside><div class="maphead">镜头位置　/　北 ↑ <a href="总平面.svg" target="_blank">查看大图 ↗</a></div>
+<div class="map"><svg viewBox="559 87 1533 1531" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="步行相机所在位置与朝向">@MAP@
+<g id="pin"><path d="M0 0L-49 -94Q0 -114 49 -94Z" fill="#c6571a" opacity=".45"/><circle r="29" fill="#fffdf3" stroke="#133932" stroke-width="6"/><path d="M0 -22L16 15L0 6L-16 15Z" fill="#c45211"/></g></svg></div>
+<div class="stat"><strong id="zone">南门外</strong><span id="height">−0.83 m</span><span>楼面标高</span></div></aside>
+</div>
+<div class="chapters">@STOPS@</div>
+<footer><span>非官方场景设计　·　实景坐标连续运镜</span><span>04′00″　 /　 28,800 FRAMES　 /　 STEREO</span></footer>
+</main><script>
+const route=@CLOCK@,points=@TRACK@, byId=x=>document.getElementById(x),film=byId("film"),buttons=Array.from(document.querySelectorAll(".stop"));
+let active=-1,full=false,pending=null;
+function pad(x){return String(Math.floor(x)).padStart(2,'0')}
+function section(i){return i<1?'南门外':i<3?'树庭及前厅':i<7?'西侧办公翼':i<12?'东侧研究翼':i<14?'温室及生态馆':i===14?'电梯前廊':i===15?'树庭电梯':'树庭上层'}
+function tick(t){
+ let k=0;while(k<route.length-1&&route[k+1][1]<=t+.0001)k++;
+ if(active!==k){
+  active=k;byId("name").textContent=route[k][0];
+  byId("number").textContent=pad(k+1)+" / "+route.length;
+  byId("zone").textContent=section(k);
+  buttons.forEach((b,i)=>b.setAttribute("aria-current",String(i===k)));
+ }
+ byId('clock').textContent=pad(t/60)+':'+pad(t%60)+' / 04:00';
+ byId("fill").style.width=(100*t/240)+'%';
+ let loc=Math.min(3599.9999,t*15),i=Math.floor(loc),m=loc-i;
+ const [x,y,yaw,h]=points[i].map((a,n)=>a+(points[i+1][n]-a)*m);
+ byId("pin").setAttribute('transform','translate('+x+' '+y+')rotate('+yaw+')');
+ let ht= Math.abs(h)<.0005 ? 0 : h;
+ byId("height").textContent=(ht>0?'+':ht===0?'±':'−')+Math.abs(ht).toFixed(3)+' m';
+}
+function jump(i){const j=Math.max(0,Math.min(route.length-1,i)),t=route[j][1];film.currentTime=t;tick(t)}
+function toggle(){if(film.paused)film.play().catch(()=>{});else film.pause()}
+function switchRes(flag,fallback){
+ let prev=pending||{time:film.currentTime||0,play:!film.paused};pending=prev;
+ full=flag;byId('err').hidden=true;
+ byId('quality').textContent=flag?'当前 4K120　/　切至 1080p60':(fallback?'浏览器不支持原片，已恢复 1080p60':'当前 1080p60　/　切至 4K120');
+ film.src=flag?'@FULL@':'@SMALL@';film.load();
+}
+film.addEventListener('loadedmetadata',()=>{if(pending){let {time,play}=pending;pending=null;film.currentTime=time;if(play)film.play().catch(()=>{});}});
+film.addEventListener('error',()=>{if(full)switchRes(false,true);else byId('err').hidden=false});
+byId('quality').onclick=()=>switchRes(!full,false);
+byId('prev').onclick=()=>jump(active-1);byId('next').onclick=()=>jump(active+1);
+buttons.forEach((b,i)=>{b.onclick=()=>jump(i);if(i){let mark=document.createElement("i");mark.style.left=(route[i][1]/2.4)+'%';byId("bar").append(mark)}});
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.target===film)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();jump(active+(e.key==='ArrowRight'?1:-1))}
+ if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}
+});
+function loop(){tick(film.currentTime);if(!film.paused)requestAnimationFrame(loop)}
+film.addEventListener("play",loop);['pause','seeked','timeupdate','ended'].forEach(ev=>film.addEventListener(ev,()=>{if(!pending)tick(film.currentTime)}));
+tick(0)
+</script></body></html>
